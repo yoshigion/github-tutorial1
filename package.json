@@ -1,0 +1,13 @@
+{
+  "name": "tutorial1-tests",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "mocha --recursive --timeout 12000"
+  },
+  "devDependencies": {
+    "chai": "^4.3.7",
+    "mocha": "^10.2.0",
+    "puppeteer": "^21.0.0"
+  }
+}
