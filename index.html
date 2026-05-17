@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>タスクマネージャー</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="site-header">
+            <div class="header-inner">
+                <h1>タスクマネージャー</h1>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="btn theme-toggle" aria-pressed="false" aria-label="ダークモード切替">🌙</button>
+                </div>
+            </div>
+            <p class="tagline">シンプルでアクセシブルなタスク管理アプリ</p>
+        </header>
+
+        <main>
+            <section aria-labelledby="new-task" class="task-entry">
+                <h2 id="new-task" class="visually-hidden">新しいタスク</h2>
+                <form id="task-form" aria-describedby="form-desc">
+                    <p id="form-desc" class="visually-hidden">タスク名を入力して追加ボタンを押してください。</p>
+                    <label for="task-input" class="label">タスク</label>
+                    <div class="input-row">
+                        <input type="text" id="task-input" name="task" placeholder="タスクを入力" required autocomplete="off" />
+                        <button type="submit" class="btn primary" id="add-btn">追加</button>
+                    </div>
+                </form>
+            </section>
+
+            <section aria-labelledby="tasks-heading" class="task-list-section">
+                <h2 id="tasks-heading">タスク一覧</h2>
+                <div id="filters" class="filters" role="toolbar" aria-label="タスクフィルター">
+                    <button class="btn filter-btn" data-filter="all" aria-pressed="true">全て</button>
+                    <button class="btn filter-btn" data-filter="pending" aria-pressed="false">未完了</button>
+                    <button class="btn filter-btn" data-filter="completed" aria-pressed="false">完了</button>
+                </div>
+                <p id="count" class="visually-hidden" role="status" aria-live="polite"></p>
+                <ul id="tasks" class="tasks" role="list"></ul>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>ローカルに保存されます — オフラインでも利用可能です。</p>
+        </footer>
+    </div>
+
+    <template id="task-template">
+        <li class="task-item" data-id="">
+            <div class="task-main">
+                <button type="button" class="btn toggle" aria-pressed="false" aria-label="完了にする">✔</button>
+                <span class="task-text"></span>
+            </div>
+            <div class="task-actions">
+                <button type="button" class="btn delete" aria-label="タスクを削除">✖</button>
+            </div>
+        </li>
+    </template>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
